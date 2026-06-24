@@ -1,0 +1,93 @@
+name: Showreel Auto-Capture on Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'URL to capture'
+        required: true
+        default: 'https://example.com'
+      mode:
+        description: 'Capture mode'
+        required: true
+        default: 'browser'
+        type: choice
+        options:
+          - browser
+          - terminal
+      profile:
+        description: 'Export profile'
+        required: true
+        default: 'producthunt'
+        type: choice
+        options:
+          - twitter
+          - github
+          - producthunt
+          - fullhd
+
+jobs:
+  capture-and-export:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/vikasbudde/showreel:latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Chrome & FFmpeg
+        run: |
+          apt-get update && apt-get install -y chromium-browser ffmpeg
+          echo "CHROME_BIN=$(which chromium-browser)" >> $GITHUB_ENV
+
+      - name: Setup Showreel Config
+        run: |
+          mkdir -p ~/.config/showreel
+          cat > ~/.config/showreel/config.toml << 'EOF'
+          [capture.browser]
+          headless = true
+          viewport_width = 1920
+          viewport_height = 1080
+          fps = 30
+          chrome_path = "/usr/bin/chromium-browser"
+
+          [export]
+          ffmpeg_path = "/usr/bin/ffmpeg"
+          default_profile = "${{ github.event.inputs.profile || 'producthunt' }}"
+
+          [ai]
+          enabled = true
+          provider = "openai"
+          api_key = "${{ secrets.OPENAI_API_KEY }}"
+          model = "gpt-4o-mini"
+          EOF
+
+      - name: Capture Release Demo
+        run: |
+          URL="${{ github.event.inputs.url || github.event.release.html_url || 'https://github.com/' }}"
+          MODE="${{ github.event.inputs.mode || 'browser' }}"
+
+          showreel capture "$URL" --mode "$MODE" --output /tmp/release_capture.sr
+          showreel process /tmp/release_capture.sr --captions --detect-scenes
+          showreel export /tmp/release_capture.processed.sr --format mp4 --profile ${{ github.event.inputs.profile || 'producthunt' }}
+
+      - name: Upload Demo to Release
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ github.event.release.upload_url }}
+          asset_path: /tmp/showreel_export_*.mp4
+          asset_name: release-demo.mp4
+          asset_content_type: video/mp4
+        if: github.event_name == 'release'
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: showreel-demo
+          path: /tmp/showreel_export_*
+        if: github.event_name == 'workflow_dispatch'

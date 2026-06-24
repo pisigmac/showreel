@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  showreel:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - DATABASE_URL=postgres://showreel:showreel@postgres:5432/showreel
+      - SHOWREEL_S3_BUCKET=${SHOWREEL_S3_BUCKET}
+      - SHOWREEL_S3_REGION=${SHOWREEL_S3_REGION}
+      - SHOWREEL_S3_ACCESS_KEY=${SHOWREEL_S3_ACCESS_KEY}
+      - SHOWREEL_S3_SECRET_KEY=${SHOWREEL_S3_SECRET_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - showreel-data:/app/data
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=showreel
+      - POSTGRES_PASSWORD=showreel
+      - POSTGRES_DB=showreel
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  showreel-data:
+  postgres-data:

@@ -1,0 +1,18 @@
+[Unit]
+Description=Showreel Dashboard Server
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=showreel
+Group=showreel
+WorkingDirectory=/var/lib/showreel
+ExecStart=/usr/bin/showreel dashboard --port 8080
+Restart=on-failure
+RestartSec=5
+Environment="RUST_LOG=info"
+Environment="SHOWREEL_DASHBOARD_STATIC=/usr/share/showreel/dashboard/dist"
+
+[Install]
+WantedBy=multi-user.target

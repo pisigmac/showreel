@@ -1,0 +1,291 @@
+.export-panel {
+  padding: 20px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.export-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.export-section {
+  margin-bottom: 20px;
+}
+
+.export-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.export-options {
+  display: flex;
+  gap: 8px;
+}
+
+.export-option {
+  flex: 1;
+  padding: 8px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.export-option:hover {
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+.export-option.active {
+  background: rgba(0, 212, 170, 0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.export-profiles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.export-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.export-profile:hover {
+  border-color: var(--text-muted);
+}
+
+.export-profile.active {
+  background: rgba(0, 212, 170, 0.1);
+  border-color: var(--accent);
+}
+
+.export-profile-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.export-profile-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.export-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.export-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.export-check input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+.watermark-config {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.watermark-config .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.watermark-config .form-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.watermark-config .form-input,
+.watermark-config .form-select {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.watermark-config .form-input:disabled,
+.watermark-config .form-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.watermark-config input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.export-info {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.export-stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.export-stat:last-child {
+  border-bottom: none;
+}
+
+.export-stat-label {
+  color: var(--text-muted);
+}
+
+.export-stat-value {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-family: 'SF Mono', monospace;
+}
+
+.export-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.export-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.export-jobs {
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.export-jobs-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.export-job {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.export-job.complete {
+  border-color: rgba(13, 188, 121, 0.3);
+}
+
+.export-job.error {
+  border-color: rgba(205, 49, 49, 0.3);
+}
+
+.export-job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.export-job-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.export-job-status {
+  font-size: 14px;
+}
+
+.export-job-status.complete {
+  color: #0dbd79;
+}
+
+.export-job-status.error {
+  color: #cd3131;
+}
+
+.export-job-progress {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.export-job-progress-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.export-job-error {
+  font-size: 11px;
+  color: #cd3131;
+  margin-top: 6px;
+}
+
+.export-job-path,
+.export-job-cloud {
+  margin-top: 6px;
+}
+
+.export-download-link {
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.export-download-link:hover {
+  text-decoration: underline;
+}

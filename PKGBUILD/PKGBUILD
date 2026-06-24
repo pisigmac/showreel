@@ -1,0 +1,87 @@
+# Maintainer: Vikas Budde <vikas@showreel.dev>
+pkgname=showreel
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Terminal-to-cinema demo recorder with AI editing"
+arch=('x86_64' 'aarch64')
+url="https://showreel.dev"
+license=('MIT')
+depends=('ffmpeg' 'chromium' 'fontconfig' 'libx11' 'libxcb')
+makedepends=('rust' 'npm' 'cargo' 'git')
+optdepends=('postgresql: For team workspaces and shared libraries'
+            'nvidia-utils: For NVENC GPU acceleration'
+            'vulkan-intel: For VAAPI GPU acceleration on Intel')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/vikasbudde/showreel/archive/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  
+  # Download Rust dependencies
+  export CARGO_HOME="$srcdir/cargo-home"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+  
+  # Download npm dependencies
+  cd dashboard
+  npm ci --prefer-offline --no-audit
+  cd ..
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  
+  export CARGO_HOME="$srcdir/cargo-home"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  
+  # Build Rust binary
+  cargo build --frozen --release --all-features
+  
+  # Build dashboard
+  cd dashboard
+  npm run build
+  cd ..
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  
+  export CARGO_HOME="$srcdir/cargo-home"
+  export RUSTUP_TOOLCHAIN=stable
+  
+  # Run tests
+  cargo test --frozen --release --all-features
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  
+  # Install binary
+  install -Dm755 "target/release/showreel" "$pkgdir/usr/bin/showreel"
+  
+  # Install dashboard assets
+  install -dm755 "$pkgdir/usr/share/$pkgname"
+  cp -r "dashboard/dist" "$pkgdir/usr/share/$pkgname/"
+  cp -r "migrations" "$pkgdir/usr/share/$pkgname/"
+  cp -r "config" "$pkgdir/usr/share/$pkgname/"
+  
+  # Install documentation
+  install -Dm644 "README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 "ARCHITECTURE.md" "$pkgdir/usr/share/doc/$pkgname/ARCHITECTURE.md"
+  install -Dm644 "SHIPPING.md" "$pkgdir/usr/share/doc/$pkgname/SHIPPING.md"
+  
+  # Install license
+  install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  
+  # Install systemd service
+  install -Dm644 "systemd/showreel.service" "$pkgdir/usr/lib/systemd/system/showreel.service"
+  
+  # Install shell completions
+  install -Dm644 "completions/showreel.bash" "$pkgdir/usr/share/bash-completion/completions/showreel"
+  install -Dm644 "completions/_showreel" "$pkgdir/usr/share/zsh/site-functions/_showreel"
+  install -Dm644 "completions/showreel.fish" "$pkgdir/usr/share/fish/vendor_completions.d/showreel.fish"
+  
+  # Install man page
+  install -Dm644 "docs/showreel.1" "$pkgdir/usr/share/man/man1/showreel.1"
+}

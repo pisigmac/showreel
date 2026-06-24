@@ -1,0 +1,82 @@
+[capture.browser]
+headless = true
+viewport_width = 1920
+viewport_height = 1080
+fps = 30
+chrome_path = ""
+user_data_dir = ""
+
+[capture.terminal]
+shell = "/bin/bash"
+rows = 24
+cols = 80
+scrollback = 10000
+
+[export]
+ffmpeg_path = ""
+temp_dir = ""
+default_profile = "fullhd"
+
+[[export.profiles]]
+name = "twitter"
+width = 1200
+height = 675
+fps = 30
+max_duration_secs = 140
+format = "mp4"
+crf = 23
+pixel_format = "yuv420p"
+extra_args = ["-movflags", "+faststart"]
+
+[[export.profiles]]
+name = "github"
+width = 800
+height = 400
+fps = 10
+max_duration_secs = 30
+format = "gif"
+pixel_format = "rgb8"
+extra_args = ["-vf", "split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]paletteuse"]
+
+[[export.profiles]]
+name = "producthunt"
+width = 1920
+height = 1080
+fps = 30
+max_duration_secs = 60
+format = "mp4"
+crf = 20
+pixel_format = "yuv420p"
+extra_args = []
+
+[[export.profiles]]
+name = "fullhd"
+width = 1920
+height = 1080
+fps = 60
+format = "mp4"
+crf = 18
+pixel_format = "yuv420p"
+extra_args = []
+
+[ai]
+enabled = true
+provider = "openai"
+api_key = ""
+api_endpoint = "https://api.openai.com/v1/chat/completions"
+model = "gpt-4o-mini"
+max_tokens = 500
+temperature = 0.3
+
+[server]
+bind_host = "127.0.0.1"
+static_dir = ""
+api_prefix = "/api/v1"
+cors_origins = ["http://localhost:5173", "http://localhost:8080"]
+
+[auth]
+enabled = false
+google_client_id = ""
+google_client_secret = ""
+jwt_secret = ""
+redirect_url = "http://localhost:8080/auth/callback"

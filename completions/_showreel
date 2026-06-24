@@ -1,0 +1,29 @@
+#compdef showreel
+
+_showreel() {
+    local curcontext="$curcontext" state line
+    typeset -A opt_args
+
+    _arguments -C         '1: :->command'         '*: :->args' && ret=0
+
+    case $state in
+        command)
+            _values 'commands'                 'capture[Capture a browser or terminal session]'                 'process[Process a recording with AI effects]'                 'export[Export to MP4, GIF, or WebM]'                 'dashboard[Launch the web dashboard]'                 'config[Manage configuration]'                 'ci-capture[Run CI capture for automated demos]'                 'gpu-benchmark[Benchmark GPU encoders]'                 'audio-devices[List audio input devices]'
+            ret=0
+            ;;
+        args)
+            case $line[1] in
+                capture)
+                    _arguments                         '--mode[Capture mode]:mode:(browser terminal)'                         '--output[Output file path]:file:_files'                         '--audio[Record audio narration]'                         '--duration[Capture duration in seconds]:duration:'
+                    ret=0
+                    ;;
+                export)
+                    _arguments                         '--format[Output format]:format:(mp4 gif webm)'                         '--profile[Export profile]:profile:(twitter github producthunt fullhd)'                         '--watermark[Add watermark text]:text:'                         '--gpu[Use GPU acceleration]'                         '--with-audio[Include audio track]'
+                    ret=0
+                    ;;
+            esac
+            ;;
+    esac
+}
+
+_showreel "$@"
