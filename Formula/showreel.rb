@@ -1,10 +1,10 @@
 class Showreel < Formula
   desc "Terminal-to-cinema demo recorder with AI editing"
   homepage "https://showreel.dev"
-  url "https://github.com/vikasbudde/showreel/archive/refs/tags/v0.1.0.tar.gz"
+  url "https://github.com/pisigmac/showreel/archive/refs/tags/v0.1.0.tar.gz"
   sha256 "PLACEHOLDER_SHA256_GET_FROM_RELEASE"
   license "MIT"
-  head "https://github.com/vikasbudde/showreel.git", branch: "main"
+  head "https://github.com/pisigmac/showreel.git", branch: "main"
 
   livecheck do
     url :stable
